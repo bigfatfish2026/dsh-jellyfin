@@ -49,7 +49,9 @@
 
 ## 凭据
 
-统一放在 `~/.dsh/.env`（KEY=VALUE，0600），插件里只写 `credentialFile` 指过去。
+放在 `~/.dsh/credentials/jellyfin.env`（目录 0700、文件 0600，KEY=VALUE），只此一份。
 本插件用的键：`JELLYFIN_USERNAME` / `JELLYFIN_PASSWORD`。
 
-老的两行格式「第一行用户名、第二行密码」仍然认，但不再是主通道。
+插件配置里只写 `credentialFile` 指过去，仓库和 patch 都不留明文。
+老的两行格式与纯文本令牌仍然兼容，配置指向的文件失效时回退到上面这份。
+
