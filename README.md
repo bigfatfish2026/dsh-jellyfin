@@ -46,3 +46,10 @@
 ## 安全
 
 `jellyfin_playback` 返回的 `streamUrl` 里带 `api_key`（等于 token），别外发、别贴群里。
+
+## 凭据
+
+统一放在 `~/.dsh/.env`（KEY=VALUE，0600），插件里只写 `credentialFile` 指过去。
+本插件用的键：`JELLYFIN_USERNAME` / `JELLYFIN_PASSWORD`。
+
+老的两行格式「第一行用户名、第二行密码」仍然认，但不再是主通道。
