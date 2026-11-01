@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { itemSummary, viewsSummary, JellyfinClient } from '../lib/jf.js';
+
+test('itemSummary 压出基本信息', () => {
+  const s = itemSummary({
+    Id: 'abc',
+    Name: '某集的标题',
+    Type: 'Episode',
+    SeriesName: '某部剧',
+    ParentIndexNumber: 2,
+    IndexNumber: 7,
+    RunTimeTicks: 14400000000,
+    CommunityRating: 8.1,
+    ProductionYear: 2026,
+    UserData: { PlayedPercentage: 42.4, Played: false },
+  });
+  assert.equal(s.id, 'abc');
+  assert.equal(s.season, 2);
+  assert.equal(s.episode, 7);
+  assert.equal(s.runtimeMin, 24);
+  assert.equal(s.playedPercent, 42);
+  assert.equal(s.series, '某部剧');
+});
+
+test('viewsSummary 保留 collectionType 为空的情况', () => {
+  const v = viewsSummary([{ Id: '1', Name: '番剧', CollectionType: 'tvshows' }, { Id: '2', Name: '节目' }]);
+  assert.equal(v[0].collectionType, 'tvshows');
+  assert.equal(v[1].collectionType, null);
+});
+
+test('没配账号密码时登录要有明确报错', async () => {
+  const c = new JellyfinClient({ baseUrl: 'http://127.0.0.1:1', username: '', password: '' });
+  await assert.rejects(() => c.login(), /没配账号密码/);
+});

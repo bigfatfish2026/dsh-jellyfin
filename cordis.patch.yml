@@ -1,0 +1,17 @@
+# dsh-jellyfin — Jellyfin 只读/个人向工具（普通用户权限）
+#
+# 工具：jellyfin_library / jellyfin_items / jellyfin_item / jellyfin_episodes /
+#       jellyfin_playback / jellyfin_mark
+#
+# 这里只用到普通账号实测能过的接口；库扫描、元数据刷新、计划任务、设备、插件
+# 那些要管理员的接口一律没做（做了也是 403）。
+- insert:
+    - id: dsh-jellyfin
+      name: 'dsh-jellyfin'
+      config:
+        baseUrl: https://jellyfin.cerallin.top
+        # 账号不写在这里（仓库会进 git）：从 credentialFile 读，两行——用户名、密码
+        credentialFile: ~/.dsh/jellyfin-credentials.txt
+        username: ''
+        password: ''
+        timeoutMs: 10000
