@@ -18,6 +18,10 @@
     "type": "git",
     "url": "git+https://github.com/bigfatfish2026/dsh-jellyfin.git"
   },
+  "homepage": "https://github.com/bigfatfish2026/dsh-jellyfin#readme",
+  "bugs": {
+    "url": "https://github.com/bigfatfish2026/dsh-jellyfin/issues"
+  },
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
