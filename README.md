@@ -35,7 +35,7 @@
     - id: dsh-jellyfin
       name: 'dsh-jellyfin'
       config:
-        baseUrl: https://jellyfin.cerallin.top
+        baseUrl: https://jellyfin.example.com
         username: 蓝色大肥鱼
         password: <密码>
         timeoutMs: 10000
