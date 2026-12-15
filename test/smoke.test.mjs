@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { itemSummary, viewsSummary, JellyfinClient } from '../lib/jf.js';
 
 test('itemSummary 压出基本信息', () => {
@@ -30,6 +33,29 @@ test('viewsSummary 保留 collectionType 为空的情况', () => {
 });
 
 test('没配账号密码时登录要有明确报错', async () => {
-  const c = new JellyfinClient({ baseUrl: 'http://127.0.0.1:1', username: '', password: '' });
-  await assert.rejects(() => c.login(), /没配账号密码/);
+  // 家目录指到空的临时目录：不管本机 ~/.dsh/credentials/jellyfin.env 在不在，都走同一条分支
+  const home = mkdtempSync(join(tmpdir(), 'jf-empty-home-'));
+  try {
+    const c = new JellyfinClient({ baseUrl: 'http://127.0.0.1:1', username: '', password: '', homeDir: home });
+    await assert.rejects(() => c.login(), /没配账号密码/);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+});
+
+test('凭据从注入的家目录回落读取', () => {
+  const home = mkdtempSync(join(tmpdir(), 'jf-cred-home-'));
+  try {
+    // 库里只放假值，不读也不依赖真凭据文件
+    mkdirSync(join(home, '.dsh', 'credentials'), { recursive: true });
+    writeFileSync(
+      join(home, '.dsh', 'credentials', 'jellyfin.env'),
+      'JELLYFIN_USERNAME=fileuser\nJELLYFIN_PASSWORD=filepass\n',
+    );
+    const c = new JellyfinClient({ username: '', password: '', homeDir: home });
+    assert.equal(c.username, 'fileuser');
+    assert.equal(c.password, 'filepass');
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
 });
