@@ -11,6 +11,4 @@
       config:
         baseUrl: https://jellyfin.example.com
         # 账号不写在这里（仓库会进 git）：从 ~/.dsh/credentials/jellyfin.env 读 JELLYFIN_USERNAME / JELLYFIN_PASSWORD
-        username: ''
-        password: ''
         timeoutMs: 10000
